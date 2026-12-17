@@ -293,7 +293,7 @@ func getNetwork(d *schema.ResourceData, m interface{}) error {
 	if networkEntity.CIDR != "" {
 		network, getNetworkError = objMgr.GetNetwork(&networkEntity)
 		if getNetworkError != nil {
-			if utils.IsNotFoundErr(err) {
+			if utils.IsNotFoundErr(getNetworkError) {
 				if d.Id() != "" {
 					// If the record is missing remotely, remove from state so Terraform plans a create.
 					log.Warnf("Network %q not found; removing from state to trigger recreation", d.Id())
